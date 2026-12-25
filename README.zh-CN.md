@@ -36,7 +36,7 @@ curl -fsSL -o ~/.claude/skills/run-it/SKILL.md https://raw.githubusercontent.com
 
 ## 作者
 
-**KKS（库库森）**，一个被AI瞎猜搞烦了的网文作者。KKS这个名字是小时候把小说主角的化名记错了，一直没改。跟这个技能一个精神：动手前先核对。
+**KKS**，一个被AI瞎猜搞烦了的网文作者。
 
 - GitHub：[@Kkus1n](https://github.com/Kkus1n)
 - X：[@0KKS01](https://x.com/0KKS01)

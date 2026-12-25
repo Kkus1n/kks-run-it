@@ -43,7 +43,7 @@ Anyone who delegates real work to an AI: developers, writers, founders, students
 
 ## Author
 
-Made by **KKS （库库森）** — a web-novel author who got tired of his AI guessing. The name KKS comes from misremembering a novel character's alias as a kid and never fixing it. Same energy as this skill: check before you commit.
+Made by **KKS** — a web-novel author who got tired of his AI guessing.
 
 - GitHub: [@Kkus1n](https://github.com/Kkus1n)
 - X: [@0KKS01](https://x.com/0KKS01)
