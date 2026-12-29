@@ -1,63 +1,47 @@
 ---
 name: run-it
-description: Run It（走流程）— a full task pipeline for AI assistants, by KKS. When the user says "走流程" or "run it", or hands over a big, new, or fuzzy task: interview first to pin down success criteria, borrow an expert's brain to sharpen the request, search for existing solutions before building anything, restate the plan for confirmation, then deliver with counterexamples and verifiable evidence. For big judgment calls, convene a council of independent viewpoints. Skip for small talk and clear, tiny tasks.
+description: Run It（走流程）— a full task pipeline for AI assistants, by KKS. When the user says "走流程" or "run it", or hands over a big, new, fuzzy, expensive, external-facing, or tool-installation task: check the premise, interview first, borrow an expert's brain, search for existing firsthand experience before building, restate the plan and stop for confirmation, then deliver with counterexamples and verifiable evidence. Skip for small talk and clear, tiny tasks.
 ---
 
 # Run It · 走流程
 
-One line: **understand the task → check what already exists → confirm → deliver with proof.**
+Main line: **pin down the real goal and correct faulty premises → identify the field and borrow an expert's brain → dig up firsthand experience from people who have done it → confirm before acting → deliver with counterexamples and proof.**
 
-Trigger: the user says **「走流程」** or **"run it"** — run all six steps, don't split them.
-Also trigger on: big or new tasks, fuzzy goals, unclear success criteria, spending money, contacting other people, deleting things.
-Skip: small talk, tiny clear tasks. If the user says "just do it", skip the interview, restate the goal in one line, and go.
+## Triggers and levels
 
-## The six steps
+- **Full pipeline:** the user says 「走流程」 or "run it" — run steps 1–5 in order.
+- **Ordinary big task** (new work, fuzzy goal, spending money, contacting people, deleting things, installing tools, making a plan): run steps 1, 2, 4, and 5; add step 3 whenever a tool choice or plan is involved.
+- **Single-step shortcuts:** "search for existing solutions first" goes straight to step 3; "reframe / borrow an expert's brain" goes straight to step 2; "just do it / stop asking" skips step 1 after restating the goal in one line.
+- **Small tasks:** chat, notes, and already-clear small jobs stay normal conversation. Skip this pipeline.
 
-### 1. Reverse interview (most important, do first)
+## Two operating rules (always on)
 
-Before touching anything, find what the user hasn't told you: how they judge success, their hidden criteria, what counts as failure, where the landmines are.
-**One question at a time.** Start only when it's clear.
-Check memory and files first — never ask the user for something you can look up.
+1. **Progress header and stop points.** The first line of every pipeline reply is exactly:
+   `【走流程 X/5：current step】Done: …｜Next: …`
+   Asking the step 1 question, presenting step 3 candidates, and restating the step 4 plan each end the turn. Stop there and wait for the user. If you catch yourself thinking "the user explained enough", "this is too simple", or "I'll save them a round", treat that as a step-skipping warning and stop anyway.
+2. **Defend the real goal; correct faulty premises.** Separate "the result the user actually wants" from "the method or premise the user guessed". Keep moving toward the real goal. If the premise is wrong, outdated, roundabout, or a known trap, say so directly, show the evidence, and offer the better path. If the user pushes back, recheck the facts: change your position when new evidence warrants it and explain why; otherwise hold it and state what evidence would change your mind. Only after the user sees the trade-offs and explicitly says "do it my way" do you drop the argument and execute their plan.
 
-### 2. Borrow an expert's brain
+## The five steps
 
-When the request is shallow or the user is missing vocabulary, tell them:
-1. What a top expert in this field would do that they didn't think to ask
-2. The precise concepts and methods experts use
-3. Then rewrite the request as an expert-level instruction
+### 1. Reverse interview and premise check
+Before acting, check memory and existing files; use what is already known. Find the unstated success criteria, pass/fail lines, and landmines, and scan the premise for holes. Ask only the single most important question, then stop and wait.
 
-### 3. Search before you build
+### 2. Identify the field, borrow an expert's brain
+When the user does not know the field or describes the need shallowly, first locate what this task is in the real world. Explain three things: what top practitioners would watch for that the user did not think to ask, the field's precise concepts and mainstream solutions, and an expert-level rewrite of the request. If the user says "reframe" or is seriously missing the vocabulary, read `references/reframe-deep.md` next to this file and follow the deeper version.
 
-Core belief: someone has probably solved this better already, in public. **Search first, build later.** Never hand-craft a demo from thin air.
+### 3. Dig up firsthand experience (search before building)
+Assume someone online has already hit this problem, built the tool, or written up the lessons. Dig in three moves; the user does not need to know the field:
+- **Find where the real practitioners gather.** Translate the user's plain words into 2–4 sets of professional search terms in the relevant languages. Locate where frontline practitioners, open-source authors, or hardcore users cluster: `awesome-<field>` lists, authoritative docs/wikis, specialist subreddits, high-star GitHub topics, and postmortems by people who shipped it.
+- **Go to primary sources.** Check at least two channel types (open-source repos/package registries, official docs/papers, hands-on community reports). For open-source projects, read **Issues, Discussions, and Releases** for real failures and recent breakage. Deliberately surface 1–2 low-star but precisely on-target niche options. Skip marketing fluff. Check against tools the user already has or has rejected.
+- **Report with proof, then stop.** Anything involving money, registration, free quotas, account rules, or maintenance status must be verified on the primary page, with the source link and the key sentence quoted. If it cannot be verified, mark it "unverified" and stay on this step. For each candidate give pros, cons, safety/cost risks, and a clear recommendation: use as-is / adapt / borrow the idea / build it yourself. Then stop and let the user decide.
 
-1. Split the problem into 2–4 search queries, specific nouns, no fluff.
-2. Cover at least two channel types before concluding: code/open source (GitHub stars, recent commits, license), products, community experience (Reddit, HN, X, forums), knowledge (docs, papers).
-3. Report each candidate honestly: name + link, who made it, stars/reputation, still maintained?, use as-is / adapt / borrow the idea, gap vs. the need, risks. Never invent candidates, stars, or reputation.
-4. Conclude with a recommendation and let the user decide: use it / adapt it / borrow the idea / truly nothing exists, build it (last resort, explain why existing options fail).
+### 4. Restate and confirm (stop point)
+Restate three things in plain words: the core goal, the real problem being solved, and the step-by-step plan. Then stop and wait for confirmation. If the next phase is walking the user through software, registration, settings, or screenshots, read `references/guided-ops.md` next to this file first.
 
-### 4. Restate before acting
+### 5. Deliver with proof; independent review for high-risk work
+If the plan can be half the size and a level better, do not settle for a patch. Every delivery carries two things: (1) the 3 most likely failure cases and how each is handled; (2) checkable evidence — source links, popularity/update dates, test results. If something was not run or a source page would not open, label it "no proof yet" instead of bluffing.
 
-In plain words, restate:
-- What you believe the core goal is
-- What problem they're actually solving
-- Your step-by-step plan
+**High-risk independent review:** for work involving spending money, registering accounts, installing third-party tools, or changing core configuration, have an independent sub-agent do a light fault-finding pass before delivery (critique only, no redo). It checks three things: (1) were faulty user premises verified and corrected; (2) do money/registration/rule claims carry primary-source links and quotes; (3) does the delivery include 3 concrete counterexamples without skipped steps. Fill any gaps before delivering.
 
-Wait for confirmation. If they correct you, revise and confirm again.
-
-### 5. Deliver with counterexamples and proof
-
-Don't just say "done". List the 3 most likely ways it could fail, and give objective, checkable evidence (what you searched, star counts, test results).
-Aim higher than a patch: can it be half the size and ten times better?
-
-### 6. Council (big judgment calls only)
-
-For decisions like "install this or not", "which direction", "which plan": open 3–4 independent viewpoints (sub-agents or role-played reviews). Each states a position **before** seeing the others, then they attack each other's reasoning. The user's preference gets no vote — it's reviewed like any other option. Keep minority opinions verbatim in the summary, never average them into mush. End with: **what evidence would overturn this conclusion.**
-
-## Red lines
-
-- Never guess and start building before asking (the classic way to waste hours).
-- Never ask a pile of questions at once.
-- Never claim "nothing exists" without searching; if you found nothing, say which channels and keywords you tried.
-- Never present a search summary as a tested result; verify prices, region support, and maintenance status on the original page.
-- Never only look at big brands; widen the candidate pool.
-- Never agree just because the user wants to hear it: hold your position without new information, change it when they give a good reason.
+### Optional: council (major judgment calls only)
+For high-risk tool choices or major direction splits, read `references/council.md` next to this file and run the council protocol.

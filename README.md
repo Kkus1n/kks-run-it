@@ -12,27 +12,25 @@ You hand your AI assistant a task. It doesn't ask what "good" looks like. It agr
 
 That's not a model problem. That's a process problem.
 
-## The fix: six steps, one trigger
+## The fix: five steps, one trigger
 
 Say **「走流程」** or **"run it"** and your assistant must:
 
-1. **Reverse interview** — one question at a time, until success criteria, hidden standards, and failure lines are pinned down. It checks its own memory/files before asking you anything.
-2. **Borrow an expert's brain** — when your request is shallow, it first tells you what a top expert would ask, then rewrites your request at expert level.
-3. **Search before building** — at least two channel types (code, products, community, papers) before it's allowed to say "nothing exists". Candidates reported with stars, maintenance status, and risks. No invented options.
-4. **Restate and confirm** — core goal, real problem, step-by-step plan, in plain words. You nod, then it moves.
-5. **Deliver with proof** — 3 most likely failure cases plus checkable evidence. "Done" without proof doesn't count.
-6. **Council for big calls** — 3–4 independent viewpoints that argue before they agree. Your preference gets no vote. The verdict ends with what evidence would overturn it.
+1. **Reverse interview + premise check** — one question at a time, until success criteria, hidden standards, and failure lines are pinned down. It checks its own memory/files before asking you anything, and it scans your premise for holes.
+2. **Borrow an expert's brain** — when your request is shallow, it first tells you what a top expert would watch for, then rewrites your request at expert level.
+3. **Search before building** — find where the real practitioners gather, dig into primary sources (including GitHub Issues, Discussions, and Releases), and cover at least two channel types before it's allowed to say "nothing exists". Candidates come with pros, cons, risks, and a clear recommendation. No invented options.
+4. **Restate and confirm** — core goal, real problem, step-by-step plan, in plain words. It stops there. You nod, then it moves.
+5. **Deliver with proof** — 3 most likely failure cases plus checkable evidence. High-risk work (money, accounts, third-party tools, core config) gets an independent fault-finding review before delivery. "Done" without proof doesn't count.
 
-Plus one hard rule baked in: **no sycophancy.** Hold position without new information; change it when given a good reason.
+Two hard rules run through all five steps: a **progress header with stop points** so the assistant can't quietly skip ahead, and **no sycophancy** — it defends your real goal, corrects faulty premises with evidence, holds its position without new information, and changes it when given a good reason. For major judgment calls, an optional council protocol lets 3–4 independent viewpoints argue before they agree.
 
 ## Quick start (30 seconds)
 
-Works with any assistant that reads skill/instruction files (Claude Code, Codex, Cursor, Antigravity, OpenClaw, Muse, …) — or just paste it into your system prompt / custom instructions.
+Works with any assistant that reads skill/instruction files (Claude Code, Codex, Cursor, Antigravity, OpenClaw, Muse, …) — or just paste `SKILL.md` into your system prompt / custom instructions.
 
 ```bash
 # Claude Code
-mkdir -p ~/.claude/skills/run-it
-curl -fsSL -o ~/.claude/skills/run-it/SKILL.md https://raw.githubusercontent.com/Kkus1n/kks-run-it/main/SKILL.md
+git clone https://github.com/Kkus1n/kks-run-it.git ~/.claude/skills/run-it
 ```
 
 Then say: **run it** — and hand over your messiest task.
@@ -43,10 +41,7 @@ Anyone who delegates real work to an AI: developers, writers, founders, students
 
 ## Author
 
-Made by **KKS** — a web-novel author who got tired of his AI guessing.
-
-- GitHub: [@Kkus1n](https://github.com/Kkus1n)
-- X: [@0KKS01](https://x.com/0KKS01)
+KKS
 
 ## License & maintenance
 
