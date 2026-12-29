@@ -26,7 +26,14 @@
 
 任何能读技能/指令文件的AI都能用（Claude Code、Codex、Cursor、反重力、OpenClaw、Muse……），或者直接把 `SKILL.md` 粘进系统提示词。
 
+```text
+# Claude Code（插件市场安装，推荐，能收到更新）
+/plugin marketplace add Kkus1n/kks-run-it
+/plugin install run-it@kks-run-it
+```
+
 ```bash
+# Claude Code（手动克隆）
 git clone https://github.com/Kkus1n/kks-run-it.git ~/.claude/skills/run-it
 ```
 

@@ -28,8 +28,14 @@ Two hard rules run through all five steps: a **progress header with stop points*
 
 Works with any assistant that reads skill/instruction files (Claude Code, Codex, Cursor, Antigravity, OpenClaw, Muse, …) — or just paste `SKILL.md` into your system prompt / custom instructions.
 
+```text
+# Claude Code (plugin marketplace — recommended, gets updates)
+/plugin marketplace add Kkus1n/kks-run-it
+/plugin install run-it@kks-run-it
+```
+
 ```bash
-# Claude Code
+# Claude Code (manual clone)
 git clone https://github.com/Kkus1n/kks-run-it.git ~/.claude/skills/run-it
 ```
 

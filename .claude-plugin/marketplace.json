@@ -1,0 +1,38 @@
+{
+  "name": "kks-run-it",
+  "owner": {
+    "name": "KKS",
+    "url": "https://github.com/Kkus1n"
+  },
+  "description": "KKS's plugin marketplace — Run It （走流程）, a five-step task pipeline skill for AI assistants.",
+  "plugins": [
+    {
+      "name": "run-it",
+      "source": "./",
+      "displayName": "Run It · 走流程",
+      "description": "Run It （走流程）: a five-step task pipeline for AI assistants — premise check and reverse interview, borrow an expert's brain, search firsthand experience before building, restate and confirm, deliver with counterexamples and proof.",
+      "author": {
+        "name": "KKS",
+        "url": "https://github.com/Kkus1n"
+      },
+      "homepage": "https://github.com/Kkus1n/kks-run-it",
+      "repository": "https://github.com/Kkus1n/kks-run-it",
+      "license": "MIT",
+      "keywords": [
+        "agent-skills",
+        "claude-skills",
+        "claude-code-plugin",
+        "agent-skill",
+        "task-pipeline",
+        "workflow"
+      ],
+      "category": "productivity",
+      "tags": [
+        "agent-skills",
+        "claude-skills",
+        "task-pipeline",
+        "workflow"
+      ]
+    }
+  ]
+}

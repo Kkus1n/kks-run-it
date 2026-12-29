@@ -1,6 +1,7 @@
 ---
 name: run-it
-description: Run It（走流程）— a full task pipeline for AI assistants, by KKS. When the user says "走流程" or "run it", or hands over a big, new, fuzzy, expensive, external-facing, or tool-installation task: check the premise, interview first, borrow an expert's brain, search for existing firsthand experience before building, restate the plan and stop for confirmation, then deliver with counterexamples and verifiable evidence. Skip for small talk and clear, tiny tasks.
+description: >-
+  Run It（走流程）— a full task pipeline for AI assistants, by KKS. When the user says "走流程" or "run it", or hands over a big, new, fuzzy, expensive, external-facing, or tool-installation task: check the premise, interview first, borrow an expert's brain, search for existing firsthand experience before building, restate the plan and stop for confirmation, then deliver with counterexamples and verifiable evidence. Skip for small talk and clear, tiny tasks.
 ---
 
 # Run It · 走流程
