@@ -49,6 +49,8 @@ Anyone who delegates real work to an AI: developers, writers, founders, students
 
 KKS
 
+- X: [@0KKS01](https://x.com/0KKS01)
+
 ## License & maintenance
 
 MIT. Take it, fork it, fix it. The author does not guarantee maintenance — issues may or may not get replies. If it breaks for you, the fork button is right there.

@@ -43,6 +43,8 @@ git clone https://github.com/Kkus1n/kks-run-it.git ~/.claude/skills/run-it
 
 KKS
 
+- X：[@0KKS01](https://x.com/0KKS01)
+
 ## 许可与维护
 
 MIT，随便拿、随便改。作者不保证维护，有问题自己fork修，按钮就在那儿。
